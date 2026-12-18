@@ -1,69 +1,120 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CreatorCard } from "@/components/creators/CreatorCard";
+import { creators, featuredCreator } from "@/data/mock";
+import { formatCount, formatNpr } from "@/lib/format";
 
-export default function Home() {
+export default function HomePage() {
+  const spotlight = creators.slice(0, 3);
+  const fromPrice = Math.min(...featuredCreator.tiers.map((t) => t.pricePaisa));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      <section className="relative overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-80"
+          style={{
+            background: `radial-gradient(ellipse at 70% 40%, ${featuredCreator.accentTo}33, transparent 55%), linear-gradient(120deg, #06110e, #0f2a24 55%, #1a3d34)`,
+          }}
+          aria-hidden
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="hero-sheen absolute inset-0 opacity-40" aria-hidden />
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div className="fade-up max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.28em] text-brass uppercase">
+              Fanclub Nepal
+            </p>
+            <h1 className="display mt-4 text-5xl leading-[1.05] text-parchment sm:text-6xl lg:text-7xl">
+              Membership homes for Nepal’s creators
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-mist/75 sm:text-lg">
+              Premium, non-explicit clubs for fashion, beauty, fitness, and culture. Fans
+              unlock exclusive drops in NPR — this build is a visual prototype with mock data.
+            </p>
+            <div className="fade-up-delay mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/discover"
+                className="rounded-full bg-brass px-6 py-3 text-sm font-semibold text-ink transition hover:bg-parchment"
+              >
+                Discover creators
+              </Link>
+              <Link
+                href={`/creators/${featuredCreator.slug}`}
+                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-parchment transition hover:border-mist/40"
+              >
+                View sample profile
+              </Link>
+            </div>
+          </div>
+
+          <aside className="fade-up-delay-2 rounded-[2rem] border border-line/70 bg-ink/45 p-6 backdrop-blur-md sm:p-8">
+            <p className="text-xs tracking-wide text-mist/55 uppercase">Featured club</p>
+            <p className="display mt-3 text-3xl text-parchment">{featuredCreator.displayName}</p>
+            <p className="mt-2 text-sm text-mist/65">{featuredCreator.tagline}</p>
+            <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="text-mist/45">Members</dt>
+                <dd className="mt-1 text-xl font-semibold text-parchment">
+                  {formatCount(featuredCreator.memberCount)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-mist/45">From</dt>
+                <dd className="mt-1 text-xl font-semibold text-brass">{formatNpr(fromPrice)}</dd>
+              </div>
+            </dl>
+            <Link
+              href={`/creators/${featuredCreator.slug}`}
+              className="mt-6 inline-flex text-sm font-medium text-teal-bright hover:text-brass"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Open profile →
+            </Link>
+          </aside>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="display text-3xl text-parchment sm:text-4xl">Creators in the pilot</h2>
+            <p className="mt-2 max-w-xl text-sm text-mist/65">
+              Fictional profiles across fashion, fitness, beauty, travel, dance, and food —
+              all non-explicit.
+            </p>
+          </div>
+          <Link href="/discover" className="text-sm font-medium text-brass hover:text-parchment">
+            Browse all
+          </Link>
         </div>
-      </main>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {spotlight.map((creator) => (
+            <CreatorCard key={creator.id} creator={creator} />
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-line/40 bg-ink-soft/40">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-3">
+          {[
+            {
+              title: "Tiered clubs in NPR",
+              body: "Creators publish Fan, Insider, and VIP memberships with clear perks. Join buttons stay demo-disabled.",
+            },
+            {
+              title: "Exclusive previews",
+              body: "Locked photo, video, and note teasers show what members unlock — private media is not delivered here.",
+            },
+            {
+              title: "DMs & scheduled calls",
+              body: "Prototype inbox and booking screens sketch future Daily rooms. No live calls or payments yet.",
+            },
+          ].map((item) => (
+            <article key={item.title}>
+              <h3 className="display text-2xl text-parchment">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-mist/65">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
